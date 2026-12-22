@@ -1,0 +1,140 @@
+{
+  "project": "Kiran Bazaar - next-month food price spike prediction (Pakistan)",
+  "trained_at": "2026-11-22T15:15:52",
+  "spike_threshold": 0.05,
+  "classifier": "Random Forest",
+  "classifier_params": {
+    "model__max_depth": "16",
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": "25"
+  },
+  "calibration": {
+    "method": "sigmoid (Platt scaling), CalibratedClassifierCV with 5-fold TimeSeriesSplit",
+    "val_brier_raw": 0.2045,
+    "val_brier_calibrated": 0.1318,
+    "val_mean_prob_raw": 0.4403,
+    "val_mean_prob_calibrated": 0.1831,
+    "val_actual_spike_rate": 0.178
+  },
+  "decision_threshold": 0.2214654189107091,
+  "regressor": "Gradient Boosting Regressor",
+  "features": [
+    "market",
+    "commodity",
+    "category",
+    "province",
+    "month",
+    "latitude",
+    "longitude",
+    "ret_1",
+    "ret_2",
+    "ret_3",
+    "ret_6",
+    "ret_12",
+    "vol_6",
+    "ma_ratio_3",
+    "ma_ratio_12",
+    "max12_ratio",
+    "spikes_12",
+    "nat_gap",
+    "nat_ret_1",
+    "basket_ret_1",
+    "diesel_ret_1",
+    "diesel_ret_3",
+    "petrol_ret_1",
+    "wage_ret_3",
+    "fx_ret_1",
+    "fx_ret_3"
+  ],
+  "categorical_features": [
+    "market",
+    "commodity",
+    "category",
+    "province"
+  ],
+  "numeric_features": [
+    "month",
+    "latitude",
+    "longitude",
+    "ret_1",
+    "ret_2",
+    "ret_3",
+    "ret_6",
+    "ret_12",
+    "vol_6",
+    "ma_ratio_3",
+    "ma_ratio_12",
+    "max12_ratio",
+    "spikes_12",
+    "nat_gap",
+    "nat_ret_1",
+    "basket_ret_1",
+    "diesel_ret_1",
+    "diesel_ret_3",
+    "petrol_ret_1",
+    "wage_ret_3",
+    "fx_ret_1",
+    "fx_ret_3"
+  ],
+  "split": {
+    "train": {
+      "rows": 6711,
+      "start": "2014-01-15",
+      "end": "2022-12-15",
+      "spike_rate": 0.1523
+    },
+    "validation": {
+      "rows": 1427,
+      "start": "2023-01-15",
+      "end": "2024-10-15",
+      "spike_rate": 0.178
+    },
+    "test": {
+      "rows": 1495,
+      "start": "2024-11-15",
+      "end": "2026-09-15",
+      "spike_rate": 0.1278
+    }
+  },
+  "test_metrics_classifier": {
+    "roc_auc": 0.8285,
+    "pr_auc": 0.4136,
+    "f1": 0.4811,
+    "precision": 0.3769,
+    "recall": 0.6649
+  },
+  "test_confusion_matrix": [
+    [
+      1094,
+      210
+    ],
+    [
+      64,
+      127
+    ]
+  ],
+  "test_metrics_regressor": {
+    "mae": 0.0346,
+    "rmse": 0.0641,
+    "r2": 0.0542
+  },
+  "top_features": {
+    "nat_ret_1": 0.0262,
+    "ret_1": 0.0151,
+    "category": 0.0117,
+    "vol_6": 0.0107,
+    "max12_ratio": 0.0067,
+    "ret_3": 0.0041,
+    "ma_ratio_12": 0.0031,
+    "spikes_12": 0.0024,
+    "commodity": 0.0022,
+    "month": 0.001
+  },
+  "data_last_month": "2026-10-15",
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}
